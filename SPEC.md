@@ -1,45 +1,20 @@
 ---
 id: data-base64-tool
-title: Data Base64 Tool
-stack: python3
+title: A base64 encode/decode CLI with line wrapping
+stack: python
+priority: 3
 status: draft
-description: "A base64 encode/decode CLI with line wrapping"
-acceptance_criteria:
-  - CI is green on main within 2 minutes of a push.
-  - The CLI runs from a clean checkout with python -m data_base64_tool.cli.
-  - pytest passes locally and in CI.
-  - landing page at landing/index.html for actual software only (never games), a single static file with inline CSS, no build step and no external CDN/fonts/network assets, viewable at /landing/ with python3 -m http.server; it carries the product title, what it is, who it is for, v1-only features, accurate install/run steps from the README, one concrete example and a README link, README.md links to it, and a guard test fails if it is missing or lacks the title or run instructions
+acceptance:
+  - encode then decode round-trips arbitrary bytes exactly, including binary data
+  - encoded output wraps at 76 columns with a trailing newline
+  - invalid base64 input exits non-zero naming the offending position class (length/padding/alphabet)
+  - `python3 -m pytest` covers round-trips, wrapping and invalid-input handling
 ---
 
-# Data Base64 Tool
+## What it is
 
-## Problem
+A CLI that base64-encodes or decodes files/stdin, wraps encoded output at 76 columns (file-safe), and validates input on decode with a clear error for invalid base64.
 
-<!-- What problem does this product solve? One or two paragraphs. -->
+## Prove
 
-## Users
-
-<!-- Who uses it, and in what situation? -->
-
-## Scope (v1)
-
-<!-- Bullet the smallest thing that is useful. Nothing aspirational. -->
-
-## Non-goals
-
-<!-- What this product deliberately does not do. -->
-
-## Acceptance criteria
-
-- [ ] CI is green on `main` within 2 minutes of a push.
-- [ ] The CLI runs from a clean checkout:
-      `PYTHONPATH=src python -m data_base64_tool.cli Tester`
-- [ ] `python -m pytest` passes locally and in CI.
-- [ ] `README.md` explains how to run it.
-- [ ] landing page at landing/index.html (actual software only, never games): single static file, inline CSS, no build or network assets; title, what it is, who it is for, v1-only features, accurate install/run steps, one example, README link; README.md links to it; guard test
-
-Games are excluded from the landing-page criterion; see the factory backlog template for the classification.
-
-## Open questions
-
-<!-- Anything an agent must not guess about. Ask before building. -->
+Prove: `python3 -m pytest` passes; include a README section with usage examples.
