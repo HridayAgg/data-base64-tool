@@ -1,0 +1,15 @@
+[project]
+name = "data-base64-tool"
+version = "0.1.0"
+description = "A base64 encode/decode CLI with line wrapping"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
